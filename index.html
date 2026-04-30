@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>JDmadeeesy — Job Description Simplifier</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&family=Hind:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --saffron: #FF6B00;
+    --accent: #F5A623;
+    --green: #27AE60;
+    --deep: #1A1A2E;
+    --light-bg: #F7F8FC;
+    --card: #FFFFFF;
+    --border: #E2E8F0;
+    --muted: #7A8499;
+    --text: #1E2A3A;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--light-bg);
+    color: var(--text);
+    font-family: 'Hind', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 40% at 10% 0%, rgba(255,107,0,0.07) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 40% at 90% 100%, rgba(245,166,35,0.05) 0%, transparent 60%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 20px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Header */
+  header {
+    padding: 36px 0 20px;
+    text-align: center;
+  }
+
+  .logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .logo-icon {
+    width: 44px; height: 44px;
+    background: linear-gradient(135deg, var(--saffron), var(--accent));
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+    box-shadow: 0 4px 20px rgba(255,107,0,0.3);
+  }
+
+  .logo-text {
+    font-family: 'Baloo 2', cursive;
+    font-size: 28px;
+    font-weight: 800;
+    background: linear-gradient(135deg, var(--saffron) 30%, var(--accent));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .tagline {
+    font-size: 15px;
+    color: var(--muted);
+    letter-spacing: 0.3px;
+  }
+
+  .tagline span {
+    color: var(--saffron);
+    font-weight: 600;
+  }
+
+  /* Language selector */
+  .lang-row {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin: 28px 0 20px;
+  }
+
+  .lang-btn {
+    padding: 8px 18px;
+    border-radius: 50px;
+    border: 1.5px solid var(--border);
+    background: var(--card);
+    color: var(--muted);
+    font-family: 'Hind', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+  }
+
+  .lang-btn:hover {
+    border-color: var(--saffron);
+    color: var(--text);
+  }
+
+  .lang-btn.active {
+    background: linear-gradient(135deg, var(--saffron), var(--accent));
+    border-color: transparent;
+    color: #fff;
+    font-weight: 600;
+    box-shadow: 0 3px 14px rgba(255,107,0,0.35);
+  }
+
+  /* Main card */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 28px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.07);
+  }
+
+  .card-label {
+    font-family: 'Baloo 2', cursive;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: var(--saffron);
+    margin-bottom: 12px;
+  }
+
+  textarea {
+    width: 100%;
+    min-height: 200px;
+    background: #F9FAFB;
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    color: var(--text);
+    font-family: 'Hind', sans-serif;
+    font-size: 14px;
+    line-height: 1.7;
+    resize: vertical;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  textarea::placeholder { color: #B0B8C8; }
+  textarea:focus { border-color: var(--saffron); background: #fff; }
+
+  /* Button */
+  .btn-simplify {
+    width: 100%;
+    padding: 16px;
+    margin-top: 16px;
+    background: linear-gradient(135deg, var(--saffron) 0%, var(--accent) 100%);
+    border: none;
+    border-radius: 12px;
+    color: #fff;
+    font-family: 'Baloo 2', cursive;
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+    letter-spacing: 0.3px;
+    box-shadow: 0 4px 20px rgba(255,107,0,0.35);
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .btn-simplify:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 28px rgba(255,107,0,0.45);
+  }
+
+  .btn-simplify:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+  }
+
+  /* Loading */
+  .spinner {
+    width: 20px; height: 20px;
+    border: 2.5px solid rgba(255,255,255,0.4);
+    border-top-color: #fff;
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+    display: none;
+  }
+
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* Output */
+  .output-card {
+    background: var(--card);
+    border: 1.5px solid rgba(39,174,96,0.3);
+    border-radius: 20px;
+    padding: 28px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 20px rgba(39,174,96,0.08);
+    display: none;
+    animation: fadeUp 0.4s ease;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .output-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .output-title {
+    font-family: 'Baloo 2', cursive;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--green);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .copy-btn {
+    padding: 7px 16px;
+    border-radius: 8px;
+    border: 1.5px solid var(--border);
+    background: transparent;
+    color: var(--muted);
+    font-size: 13px;
+    font-family: 'Hind', sans-serif;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .copy-btn:hover {
+    border-color: var(--accent);
+    color: var(--saffron);
+  }
+
+  .output-content {
+    font-size: 15px;
+    line-height: 1.9;
+    color: var(--text);
+  }
+
+  .output-content .section-title {
+    font-family: 'Baloo 2', cursive;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--saffron);
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    margin: 18px 0 8px;
+    display: block;
+  }
+
+  .output-content .bullet {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 8px;
+    padding: 10px 14px;
+    background: #FFF9F5;
+    border-radius: 8px;
+    border-left: 3px solid var(--saffron);
+  }
+
+  .bullet-dot {
+    color: var(--saffron);
+    font-size: 18px;
+    line-height: 1.5;
+    flex-shrink: 0;
+  }
+
+  /* Error */
+  .error-box {
+    background: rgba(231,76,60,0.08);
+    border: 1px solid rgba(231,76,60,0.25);
+    border-radius: 12px;
+    padding: 14px 18px;
+    color: #c0392b;
+    font-size: 14px;
+    margin-top: 12px;
+    display: none;
+  }
+
+  /* Info strip */
+  .info-strip {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+  }
+
+  .info-chip {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 14px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 50px;
+    font-size: 13px;
+    color: var(--muted);
+    box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+  }
+
+  .info-chip span { font-size: 15px; }
+
+  /* Footer */
+  footer {
+    text-align: center;
+    padding: 24px 0 36px;
+    color: var(--muted);
+    font-size: 13px;
+  }
+
+  footer strong { color: var(--saffron); }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <header>
+    <div class="logo">
+      <div class="logo-icon">📋</div>
+      <div class="logo-text">JDmadeeesy</div>
+    </div>
+    <p class="tagline">Paste any job description → Get it explained in <span>your language</span></p>
+  </header>
+
+  <!-- Language Selector -->
+  <div class="lang-row">
+    <button class="lang-btn active" data-lang="English">Simple English</button>
+    <button class="lang-btn" data-lang="Hindi">🇮🇳 हिंदी</button>
+    <button class="lang-btn" data-lang="Telugu">తెలుగు</button>
+    <button class="lang-btn" data-lang="Kannada">ಕನ್ನಡ</button>
+    <button class="lang-btn" data-lang="Tamil">தமிழ்</button>
+  </div>
+
+  <!-- Info chips -->
+  <div class="info-strip">
+    <div class="info-chip"><span>✅</span> Free to use</div>
+    <div class="info-chip"><span>🎓</span> For freshers & job seekers</div>
+    <div class="info-chip"><span>🌐</span> 5 languages</div>
+    <div class="info-chip"><span>⚡</span> Instant results</div>
+  </div>
+
+  <!-- Input -->
+  <div class="card">
+    <div class="card-label">📌 Paste Job Description Here</div>
+    <textarea id="jdInput" placeholder="Copy any job description from Naukri, LinkedIn, Indeed or anywhere and paste it here...
+
+Example:
+We are looking for a proactive Business Development Executive with strong stakeholder management skills, ability to work cross-functionally, and drive revenue growth through pipeline management..."></textarea>
+    <button class="btn-simplify" id="simplifyBtn" onclick="simplifyJD()">
+      <div class="spinner" id="spinner"></div>
+      <span id="btnText">✨ Simplify This Job Description</span>
+    </button>
+    <div class="error-box" id="errorBox"></div>
+  </div>
+
+  <!-- Output -->
+  <div class="output-card" id="outputCard">
+    <div class="output-header">
+      <div class="output-title">✅ Here's what this job really means</div>
+      <button class="copy-btn" onclick="copyOutput()">📋 Copy</button>
+    </div>
+    <div class="output-content" id="outputContent"></div>
+  </div>
+
+  <footer>
+    Made for <strong>freshers & job seekers</strong> across India 🇮🇳<br/>
+    Understand every job. Apply with confidence.
+  </footer>
+
+</div>
+
+<script>
+  let selectedLang = 'English';
+
+  document.querySelectorAll('.lang-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      selectedLang = btn.dataset.lang;
+    });
+  });
+
+  function getSectionHeaders(lang) {
+    const headers = {
+      English: {
+        s1: 'What is this job?',
+        s2: 'What will you do daily?',
+        s3: 'What does the company want?',
+        s4: 'Is this job for you?',
+        s5: 'Important Words Explained'
+      },
+      Hindi: {
+        s1: 'यह नौकरी क्या है?',
+        s2: 'रोज़ क्या काम करना होगा?',
+        s3: 'कंपनी को क्या चाहिए?',
+        s4: 'क्या यह नौकरी आपके लिए है?',
+        s5: 'कठिन शब्दों का मतलब'
+      },
+      Telugu: {
+        s1: 'ఈ జాబ్ ఏమిటి?',
+        s2: 'రోజూ ఏం చేయాలి?',
+        s3: 'కంపెనీకి ఏం కావాలి?',
+        s4: 'ఈ జాబ్ మీకు సరైనదేనా?',
+        s5: 'కష్టమైన పదాల అర్థాలు'
+      },
+      Kannada: {
+        s1: 'ಈ ಕೆಲಸ ಏನು?',
+        s2: 'ಪ್ರತಿದಿನ ಏನು ಮಾಡಬೇಕು?',
+        s3: 'ಕಂಪನಿಗೆ ಏನು ಬೇಕು?',
+        s4: 'ಈ ಕೆಲಸ ನಿಮಗೆ ಸರಿಯಾಗಿದೆಯೇ?',
+        s5: 'ಕಷ್ಟದ ಪದಗಳ ಅರ್ಥ'
+      },
+      Tamil: {
+        s1: 'இந்த வேலை என்ன?',
+        s2: 'தினமும் என்ன செய்வீர்கள்?',
+        s3: 'நிறுவனம் என்ன விரும்புகிறது?',
+        s4: 'இந்த வேலை உங்களுக்கானதா?',
+        s5: 'கடினமான வார்த்தைகளின் அர்த்தம்'
+      }
+    };
+    return headers[lang] || headers['English'];
+  }
+
+  async function simplifyJD() {
+    const jd = document.getElementById('jdInput').value.trim();
+    const btn = document.getElementById('simplifyBtn');
+    const spinner = document.getElementById('spinner');
+    const btnText = document.getElementById('btnText');
+    const errorBox = document.getElementById('errorBox');
+    const outputCard = document.getElementById('outputCard');
+    const outputContent = document.getElementById('outputContent');
+
+    if (!jd) { showError('Please paste a job description first!'); return; }
+    if (jd.length < 50) { showError('The job description seems too short. Please paste the full description.'); return; }
+
+    btn.disabled = true;
+    spinner.style.display = 'block';
+    btnText.textContent = 'Simplifying...';
+    errorBox.style.display = 'none';
+    outputCard.style.display = 'none';
+
+    const h = getSectionHeaders(selectedLang);
+    const langInstruction = selectedLang === 'English'
+      ? 'Respond entirely in simple, plain English that a fresher can easily understand.'
+      : `Respond entirely in ${selectedLang} language. Write naturally as if explaining to a friend.`;
+
+    const prompt = `You are a helpful career guide for freshers and first-time job seekers in India.
+
+A user has pasted the following job description. Explain it simply and clearly.
+
+${langInstruction}
+
+Structure your response EXACTLY using these section headers (use them verbatim):
+
+SECTION: ${h.s1}
+Write 2-3 simple sentences explaining what this job is about.
+
+SECTION: ${h.s2}
+List 4-6 bullet points of daily tasks. Use • symbol.
+
+SECTION: ${h.s3}
+List 4-5 bullet points of required skills/qualifications simply. Use • symbol.
+
+SECTION: ${h.s4}
+2-3 sentences about who should apply — experience level, education, personality.
+
+SECTION: ${h.s5}
+List 3-5 difficult English terms from the JD and explain each simply. Format: Term → Simple meaning
+
+Keep everything simple, warm, encouraging and jargon-free.
+
+JOB DESCRIPTION:
+${jd}`;
+
+    try {
+      const response = await fetch('https://api.anthropic.com/v1/messages', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          model: 'claude-sonnet-4-20250514',
+          max_tokens: 1000,
+          messages: [{ role: 'user', content: prompt }]
+        })
+      });
+
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error?.message || 'Something went wrong. Please try again.');
+
+      const text = data.content?.[0]?.text || '';
+      if (!text) throw new Error('No response received. Please try again.');
+
+      outputContent.innerHTML = renderOutput(text);
+      outputCard.style.display = 'block';
+      outputCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+    } catch (err) {
+      showError(err.message || 'Something went wrong. Please try again.');
+    } finally {
+      btn.disabled = false;
+      spinner.style.display = 'none';
+      btnText.textContent = '✨ Simplify This Job Description';
+    }
+  }
+
+  function renderOutput(text) {
+    const lines = text.split('\n');
+    let html = '';
+    for (let line of lines) {
+      line = line.trim();
+      if (!line) continue;
+      if (line.startsWith('SECTION:')) {
+        const title = line.replace('SECTION:', '').trim();
+        html += `<span class="section-title">📌 ${title}</span>`;
+      } else if (line.startsWith('•') || line.startsWith('-') || line.startsWith('*')) {
+        const content = line.replace(/^[•\-\*]\s*/, '');
+        html += `<div class="bullet"><span class="bullet-dot">•</span><span>${content}</span></div>`;
+      } else if (line.includes('→')) {
+        const [term, meaning] = line.split('→');
+        html += `<div class="bullet"><span class="bullet-dot">💡</span><span><strong>${term.trim()}</strong> → ${meaning?.trim() || ''}</span></div>`;
+      } else {
+        html += `<p style="margin-bottom:10px; color:#3A4A5C;">${line}</p>`;
+      }
+    }
+    return html;
+  }
+
+  function showError(msg) {
+    const errorBox = document.getElementById('errorBox');
+    errorBox.textContent = '⚠️ ' + msg;
+    errorBox.style.display = 'block';
+  }
+
+  function copyOutput() {
+    const text = document.getElementById('outputContent').innerText;
+    navigator.clipboard.writeText(text).then(() => {
+      const btn = document.querySelector('.copy-btn');
+      btn.textContent = '✅ Copied!';
+      setTimeout(() => btn.textContent = '📋 Copy', 2000);
+    });
+  }
+</script>
+</body>
+</html>
